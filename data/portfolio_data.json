@@ -418,6 +418,18 @@
         {
             "name": "SRF Sports DIU",
             "type": "brand"
+        },
+        {
+            "name": "Hijabela",
+            "type": "brand"
+        },
+        {
+            "name": "Daffodil Group",
+            "type": "organization"
+        },
+        {
+            "name": "MernNet",
+            "type": "organization"
         }
     ],
     "testimonials": [
