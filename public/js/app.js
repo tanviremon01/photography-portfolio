@@ -72,6 +72,8 @@
         aboutInitial: $('#about-initial'),
         authorPhoto: $('#author-photo'),
         heroPortrait: $('#hero-portrait'),
+        heroStatPhotos: $('#hero-stat-photos'),
+        heroExifHeart: $('#hero-exif-heart'),
         statPhotos: $('#stat-photos'),
         statCategories: $('#stat-categories'),
         contactEmail: $('#contact-email-link'),
@@ -165,9 +167,18 @@
         setupMobileMenu();
         setupSmoothScroll();
         setupScrollSpy();
+        setupHeroInteractions();
         updateFooterYear();
         initBookingSystem();
         fetchPortfolio();
+    }
+
+    function setupHeroInteractions() {
+        if (!DOM.heroExifHeart) return;
+        DOM.heroExifHeart.addEventListener('click', () => {
+            const isActive = DOM.heroExifHeart.classList.toggle('active');
+            DOM.heroExifHeart.setAttribute('aria-pressed', String(isActive));
+        });
     }
 
     /* -------------------------------------------------------------------
@@ -249,15 +260,12 @@
                 DOM.aboutInitial.style.display = 'none';
             }
         }
-        if (site.author_photo && DOM.heroPortrait) {
-            DOM.heroPortrait.src = site.author_photo;
-        }
-        if (site.author && DOM.heroPortrait) {
-            DOM.heroPortrait.alt = site.author;
-        }
 
         if (DOM.statPhotos && Array.isArray(portfolioData.photos)) {
             DOM.statPhotos.textContent = portfolioData.photos.length;
+        }
+        if (DOM.heroStatPhotos && Array.isArray(portfolioData.photos)) {
+            DOM.heroStatPhotos.textContent = portfolioData.photos.length;
         }
         if (DOM.statCategories && Array.isArray(portfolioData.categories)) {
             const catCount = portfolioData.categories.filter((c) => c !== 'All').length;

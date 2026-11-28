@@ -102,10 +102,14 @@
                 <div class="hero-content">
                     <div class="hero-eyebrow">
                         <span class="hero-availability-dot" aria-hidden="true"></span>
-                        <p class="hero-label" id="hero-label">Photography Portfolio</p>
+                        <p class="hero-label" id="hero-label">TAE Portfolio &middot; Md. Tanvir Ahammad Emon</p>
                     </div>
-                    <h1 class="hero-title" id="hero-title">Exploring Life<br>Through The Lens</h1>
-                    <p class="hero-tagline" id="hero-tagline">Capturing moments that matter</p>
+                    <h1 class="hero-title" id="hero-title">
+                        Exploring Life<br>
+                        <span class="hero-title-accent">Through The Lens</span>
+                    </h1>
+                    <p class="hero-tagline" id="hero-tagline">Capturing moments that matter.</p>
+
                     <div class="hero-actions">
                         <a href="#booking" class="hero-cta hero-cta-primary" id="hero-book-cta">
                             <span>Book a Session</span>
@@ -114,39 +118,113 @@
                                 <polyline points="12 5 19 12 12 19"></polyline>
                             </svg>
                         </a>
-                        <a href="#gallery" class="hero-cta hero-cta-secondary">Explore Gallery</a>
+                        <a href="#gallery" class="hero-cta hero-cta-secondary">
+                            <span>Explore Gallery</span>
+                            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                <polyline points="21 15 16 10 5 21"></polyline>
+                            </svg>
+                        </a>
                     </div>
-                    <div class="hero-meta-strip" aria-label="Portfolio specialties">
-                        <span>Photography</span>
-                        <span class="meta-sep" aria-hidden="true">·</span>
-                        <span>Cinematography</span>
-                        <span class="meta-sep" aria-hidden="true">·</span>
-                        <span>Based in Bangladesh</span>
+
+                    <div class="hero-stats-row" aria-label="Experience and portfolio highlights">
+                        <span class="hero-stat-tag">
+                            <span class="hst-icon" aria-hidden="true">&#9733;</span>
+                            <strong>8+</strong> Years Experience
+                        </span>
+                        <span class="hero-stat-tag">
+                            <span class="hst-icon" aria-hidden="true">&#9672;</span>
+                            <strong id="hero-stat-photos">17</strong> Selected Works
+                        </span>
+                        <span class="hero-stat-tag">
+                            <span class="hst-icon" aria-hidden="true">&#10022;</span>
+                            Photography &amp; Cinematography
+                        </span>
                     </div>
                 </div>
 
                 <div class="hero-image-wrapper" id="hero-image-wrapper">
-                    <div class="hero-portrait-backdrop" aria-hidden="true"></div>
-                    <div class="hero-portrait-frame">
-                        <div class="hero-portrait-media">
-                            <img src="/images/TanvirEmon.webp"
-                                 alt="Tanvir Ahammad Emon"
-                                 class="hero-portrait-img"
-                                 id="hero-portrait"
-                                 fetchpriority="high"
-                                 decoding="async"
-                                 draggable="false">
-                            <div class="hero-portrait-warm-light" aria-hidden="true"></div>
-                            <svg class="hero-portrait-botanical" viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true">
-                                <g fill="currentColor">
-                                    <path d="M-20,90 C45,82 95,48 130,5 C110,60 72,102 10,125 C-8,132 -20,120 -20,90 Z" opacity="0.65"/>
-                                    <path d="M-15,155 C55,142 122,115 168,70 C138,125 82,168 12,188 C-10,194 -15,175 -15,155 Z" opacity="0.5"/>
-                                    <path d="M420,310 C345,322 290,362 248,415 C278,358 326,305 398,280 C415,274 420,292 420,310 Z" opacity="0.6"/>
-                                    <path d="M415,388 C355,396 305,432 272,482 C298,428 345,382 406,362 C418,358 415,374 415,388 Z" opacity="0.5"/>
+                    <div class="hero-scene">
+                        <!-- Deep misty tea-garden / forest depth backdrop -->
+                        <div class="hero-atmosphere-bg" aria-hidden="true">
+                            <svg class="hero-mist-hills" viewBox="0 0 600 750" preserveAspectRatio="xMidYMid slice">
+                                <defs>
+                                    <linearGradient id="mistHillBack" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#1d2b22" stop-opacity="0.72"/>
+                                        <stop offset="100%" stop-color="#0b100d" stop-opacity="0.95"/>
+                                    </linearGradient>
+                                    <linearGradient id="mistHillMid" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#253629" stop-opacity="0.58"/>
+                                        <stop offset="100%" stop-color="#0a0d0b" stop-opacity="0.98"/>
+                                    </linearGradient>
+                                </defs>
+                                <!-- Distant misty ridge & tea terraces -->
+                                <path d="M-20,310 Q140,255 290,295 T620,275 L620,760 L-20,760 Z" fill="url(#mistHillBack)"/>
+                                <path d="M-20,420 Q170,365 340,410 T620,390 L620,760 L-20,760 Z" fill="url(#mistHillMid)"/>
+                                <!-- Soft misty tea garden rows -->
+                                <path d="M-20,510 Q160,485 320,515 T620,500 L620,760 L-20,760 Z" fill="#111914" opacity="0.75"/>
+                                <path d="M-20,595 Q180,575 350,600 T620,588 L620,760 L-20,760 Z" fill="#0d120f" opacity="0.88"/>
+                                <!-- Out-of-focus distant forest trunks -->
+                                <g fill="#0e1611" opacity="0.55">
+                                    <rect x="48" y="40" width="16" height="440" rx="8"/>
+                                    <rect x="92" y="95" width="10" height="390" rx="5"/>
+                                    <rect x="468" y="55" width="18" height="450" rx="9"/>
+                                    <rect x="518" y="120" width="12" height="410" rx="6"/>
                                 </g>
                             </svg>
-                            <div class="hero-portrait-vignette" aria-hidden="true"></div>
+                            <div class="hero-mist-veil"></div>
+                            <div class="hero-rim-halo"></div>
+                            <div class="hero-subject-anchor"></div>
                         </div>
+
+                        <!-- Golden firefly / ambient bokeh particles -->
+                        <div class="hero-bokeh-layer" aria-hidden="true">
+                            <span class="bokeh-orb b1"></span>
+                            <span class="bokeh-orb b2"></span>
+                            <span class="bokeh-orb b3"></span>
+                            <span class="bokeh-orb b4"></span>
+                            <span class="bokeh-orb b5"></span>
+                            <span class="bokeh-orb b6"></span>
+                            <span class="bokeh-orb b7"></span>
+                            <span class="bokeh-orb b8"></span>
+                        </div>
+
+                        <!-- Main back-view photographer portrait -->
+                        <img src="/images/hero-portrait.webp"
+                             alt="Md. Tanvir Ahammad Emon walking with camera and backpack"
+                             class="hero-portrait-img"
+                             id="hero-portrait"
+                             fetchpriority="high"
+                             decoding="async"
+                             draggable="false">
+
+                        <!-- Warm silhouette rim light & foreground out-of-focus foliage -->
+                        <div class="hero-rim-light" aria-hidden="true"></div>
+                        <svg class="hero-botanical-foreground" viewBox="0 0 500 625" preserveAspectRatio="none" aria-hidden="true">
+                            <g fill="#070a08">
+                                <path d="M410,-15 C425,52 465,112 520,145 C478,108 455,55 446,-15 Z" opacity="0.85"/>
+                                <path d="M452,18 C430,82 378,128 320,148 C372,115 415,68 432,10 Z" opacity="0.65"/>
+                                <path d="M495,110 C442,148 395,182 374,232 C414,195 456,166 515,148 Z" opacity="0.55"/>
+                                <path d="M-20,455 C48,472 95,512 128,572 C80,536 32,515 -25,512 Z" opacity="0.72"/>
+                                <path d="M520,490 C455,505 408,548 378,615 C424,572 472,542 525,532 Z" opacity="0.8"/>
+                            </g>
+                        </svg>
+                        <div class="hero-edge-feather" aria-hidden="true"></div>
+                    </div>
+
+                    <!-- Subtle floating camera telemetry overlay -->
+                    <div class="hero-exif-badge" id="hero-exif-badge">
+                        <button type="button" class="exif-heart-btn active" id="hero-exif-heart" aria-pressed="true" aria-label="Like hero photograph">
+                            <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                            </svg>
+                        </button>
+                        <span class="exif-spec">ISO 100</span>
+                        <span class="exif-dot" aria-hidden="true">&middot;</span>
+                        <span class="exif-spec">85mm</span>
+                        <span class="exif-dot" aria-hidden="true">&middot;</span>
+                        <span class="exif-spec">f/1.4</span>
                     </div>
                 </div>
             </div>
