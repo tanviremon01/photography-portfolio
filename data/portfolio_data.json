@@ -1,4 +1,4 @@
-﻿{
+{
     "site": {
         "title": "Tanvir Ahammad Emon",
         "tagline": "Capturing moments that matter",
@@ -186,15 +186,15 @@
         },
         {
             "photo_id": 1,
-            "pullquote": "Every street has a story â€” you just have to look."
+            "pullquote": "Every street has a story — you just have to look."
         },
         {
             "photo_id": 3,
-            "pullquote": "A stroke of red against the green â€” nature meets culture."
+            "pullquote": "A stroke of red against the green — nature meets culture."
         },
         {
             "photo_id": 10,
-            "pullquote": "The surge of tradition â€” power, rhythm, and water."
+            "pullquote": "The surge of tradition — power, rhythm, and water."
         },
         {
             "photo_id": 11,
@@ -204,7 +204,7 @@
     "portfolios": [
         {
             "type": "Brand",
-            "icon": "ðŸ’¼",
+            "icon": "💼",
             "description": "Commercial and Brand Photography",
             "photos": [
                 {
@@ -236,7 +236,7 @@
         },
         {
             "type": "Event",
-            "icon": "ðŸŽª",
+            "icon": "🎪",
             "description": "Event Coverage",
             "photos": [
                 {
@@ -263,7 +263,7 @@
         },
         {
             "type": "Corporate",
-            "icon": "ðŸ¢",
+            "icon": "🏢",
             "description": "Corporate Events & Headshots",
             "photos": [
                 {
@@ -341,7 +341,7 @@
         {
             "title": "Event Coverage",
             "description": "Comprehensive coverage of corporate events, conferences, cultural festivals, and community gatherings with a documentary approach.",
-            "icon": "ðŸ“¸",
+            "icon": "📸",
             "features": [
                 "Full-day coverage",
                 "Edited high-res deliverables",
@@ -351,8 +351,8 @@
         },
         {
             "title": "Portrait Sessions",
-            "description": "Professional portrait sessions for individuals, couples, and families â€” both in-studio and on-location with natural light.",
-            "icon": "ðŸ–¼ï¸",
+            "description": "Professional portrait sessions for individuals, couples, and families — both in-studio and on-location with natural light.",
+            "icon": "🖼️",
             "features": [
                 "1-2 hour session",
                 "Multiple outfit changes",
@@ -361,8 +361,8 @@
         },
         {
             "title": "Commercial & Brand",
-            "description": "Visual content creation for brands, businesses, and publications â€” product photography, team portraits, and brand storytelling.",
-            "icon": "ðŸ’¼",
+            "description": "Visual content creation for brands, businesses, and publications — product photography, team portraits, and brand storytelling.",
+            "icon": "💼",
             "features": [
                 "Brand consultation",
                 "Styled shoots",
@@ -372,8 +372,8 @@
         },
         {
             "title": "Documentary Projects",
-            "description": "Long-form visual storytelling for NGOs, editorial publications, and personal projects â€” capturing authentic narratives.",
-            "icon": "ðŸŽžï¸",
+            "description": "Long-form visual storytelling for NGOs, editorial publications, and personal projects — capturing authentic narratives.",
+            "icon": "🎞️",
             "features": [
                 "Multi-day shoots",
                 "Story-driven approach",

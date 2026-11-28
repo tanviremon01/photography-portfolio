@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="Tanvir Ahammad Emon — A curated photography portfolio showcasing landscape, portrait, street, and documentary photography.">
+        content="Tanvir Ahammad Emon — A curated photography and visual storytelling portfolio showcasing landscape, portrait, street, architectural, and documentary work.">
     <meta name="author" content="Tanvir Ahammad Emon">
 
     <!-- Open Graph -->
@@ -25,21 +25,17 @@
     <link rel="preload" href="/api/portfolio" as="fetch">
 
     <!-- Google Fonts: Inter + Playfair Display -->
-    <!-- preconnect hints speed up font negotiation on mobile networks -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="dns-prefetch" href="https://fonts.gstatic.com">
-    <!-- display=swap ensures text is ALWAYS visible even when fonts haven't loaded yet.
-         Without this, the page appears blank on slow/filtered mobile networks (FOIT). -->
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
         rel="stylesheet"
         media="print"
         onload="this.media='all'">
-    <!-- Noscript fallback for browsers with JS disabled -->
     <noscript>
         <link
-            href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
             rel="stylesheet">
     </noscript>
 
@@ -47,18 +43,19 @@
 </head>
 
 <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
 
     <!-- ============================== HEADER ============================== -->
-    <!-- Mobile nav backdrop (tap to close) -->
-    <div class="nav-backdrop" id="nav-backdrop"></div>
+    <div class="nav-backdrop" id="nav-backdrop" aria-hidden="true"></div>
 
     <header class="site-header" id="site-header">
         <div class="header-inner">
-            <a href="#" class="logo" id="logo">
-                <span class="logo-icon">◈</span>
+            <a href="#hero" class="logo" id="logo" aria-label="Tanvir Ahammad Emon Home">
+                <span class="logo-icon" aria-hidden="true">◈</span>
                 <span class="logo-text">TAE</span>
             </a>
-            <nav class="main-nav" id="main-nav">
+
+            <nav class="main-nav" id="main-nav" aria-label="Primary navigation">
                 <ul>
                     <li><a href="#highlights" class="nav-link">Highlights</a></li>
                     <li><a href="#gallery" class="nav-link">Gallery</a></li>
@@ -67,218 +64,606 @@
                     <li><a href="#about" class="nav-link">About</a></li>
                     <li><a href="#awards" class="nav-link">Recognition</a></li>
                     <li><a href="#contact" class="nav-link">Contact</a></li>
+                    <li class="nav-mobile-cta-item">
+                        <a href="#booking" class="nav-link nav-cta-mobile">Book a Session</a>
+                    </li>
                 </ul>
             </nav>
-            <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle navigation menu">
-                <span class="hamburger-line"></span>
-                <span class="hamburger-line"></span>
-                <span class="hamburger-line"></span>
-            </button>
+
+            <div class="header-actions">
+                <a href="#booking" class="header-book-btn" id="header-book-cta">
+                    <span>Book a Session</span>
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="7" y1="17" x2="17" y2="7"></line>
+                        <polyline points="7 7 17 7 17 17"></polyline>
+                    </svg>
+                </a>
+                <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="main-nav">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
+            </div>
         </div>
     </header>
 
-    <!-- ============================== HERO ============================== -->
-    <section class="hero" id="hero">
-        <div class="hero-content">
-            <p class="hero-label" id="hero-label">Photography Portfolio</p>
-            <h1 class="hero-title" id="hero-title">Exploring Life<br>Through The Lens</h1>
-            <p class="hero-tagline" id="hero-tagline"></p>
-            <a href="#gallery" class="hero-cta">Explore Gallery</a>
-        </div>
-        <div class="hero-scroll-indicator">
-            <span>Scroll</span>
-            <div class="scroll-line"></div>
-        </div>
-    </section>
+    <main id="main-content">
 
-    <!-- ============================== HIGHLIGHTS ============================== -->
-    <section class="highlights-section" id="highlights">
-        <div class="section-header">
-            <p class="section-label">Curated</p>
-            <h2 class="section-title">Highlights</h2>
-        </div>
-        <div class="highlights-grid" id="highlights-grid">
-            <!-- Populated by JS -->
-        </div>
-    </section>
-
-    <!-- ============================== GALLERY ============================== -->
-    <section class="gallery-section" id="gallery">
-        <div class="section-header">
-            <p class="section-label">GALLERY</p>
-            <h2 class="section-title">Selected Works</h2>
-        </div>
-
-        <!-- Category Filter Bar — populated by JS -->
-        <div class="filter-bar" id="filter-bar"></div>
-
-        <!-- Photo Grid — populated by JS -->
-        <div class="gallery-grid" id="gallery-grid">
-            <!-- Photo cards injected dynamically by app.js -->
-            <div class="gallery-loading" id="gallery-loading">
-                <div class="loader-ring"></div>
-                <p>Loading portfolio...</p>
+        <!-- ============================== HERO ============================== -->
+        <section class="hero" id="hero">
+            <div class="hero-frame" aria-hidden="true">
+                <span class="frame-corner frame-tl"></span>
+                <span class="frame-corner frame-tr"></span>
+                <span class="frame-corner frame-bl"></span>
+                <span class="frame-corner frame-br"></span>
             </div>
-        </div>
 
-        <!-- Load More button -->
-        <div class="gallery-load-more-wrap" id="gallery-load-more-wrap">
-            <button class="gallery-load-more-btn" id="gallery-load-more-btn" aria-label="Load more photos">
-                <span class="lm-inner">
-                    <span class="lm-icon-wrap">
-                        <!-- Aperture Icon -->
-                        <svg class="lm-icon lm-icon-aperture" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="10"></circle>
-                            <line x1="14.31" y1="8" x2="20.05" y2="17.94"></line>
-                            <line x1="9.69" y1="8" x2="21.17" y2="8"></line>
-                            <line x1="7.38" y1="12" x2="13.12" y2="2.06"></line>
-                            <line x1="9.69" y1="16" x2="3.95" y2="6.06"></line>
-                            <line x1="14.31" y1="16" x2="2.83" y2="16"></line>
-                            <line x1="16.62" y1="12" x2="10.88" y2="21.94"></line>
+            <div class="hero-content">
+                <div class="hero-eyebrow">
+                    <span class="hero-availability-dot" aria-hidden="true"></span>
+                    <p class="hero-label" id="hero-label">Photography Portfolio</p>
+                </div>
+                <h1 class="hero-title" id="hero-title">Exploring Life<br>Through The Lens</h1>
+                <p class="hero-tagline" id="hero-tagline">Capturing moments that matter</p>
+                <div class="hero-actions">
+                    <a href="#booking" class="hero-cta hero-cta-primary" id="hero-book-cta">
+                        <span>Book a Session</span>
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
                         </svg>
-                    </span>
-                    <span class="lm-text">
-                        <span class="lm-label">Load More</span>
-                        <span class="lm-loading-label">Focusing...</span>
-                    </span>
-                    <span class="lm-badge" id="load-more-count"></span>
-                </span>
-            </button>
-            <div class="gallery-all-loaded-msg">All photos loaded</div>
-        </div>
-    </section>
-
-    <!-- ============================== SERVICES ============================== -->
-    <section class="services-section" id="services">
-        <div class="section-header">
-            <p class="section-label">What I Offer</p>
-            <h2 class="section-title">Services</h2>
-        </div>
-        <div class="services-grid" id="services-grid">
-            <!-- Populated by JS -->
-        </div>
-    </section>
-
-    <!-- ============================== BRAND / EVENT / CORPORATE ============================== -->
-    <section class="portfolios-section" id="portfolios">
-        <div class="section-header">
-            <p class="section-label">Projects</p>
-            <h2 class="section-title">Brand / Event / Corporate</h2>
-        </div>
-        <div class="portfolios-content" id="portfolios-content">
-            <!-- Folder cards populated by JS -->
-        </div>
-    </section>
-
-    <!-- ============================== WORKED WITH / CLIENTS ============================== -->
-    <section class="clients-section" id="clients">
-        <div class="section-header">
-            <p class="section-label">Trusted By</p>
-            <h2 class="section-title">Worked With</h2>
-        </div>
-        <div class="clients-marquee-wrapper">
-            <div class="clients-marquee" id="clients-marquee">
-                <!-- Populated by JS — duplicated for infinite scroll -->
-            </div>
-        </div>
-    </section>
-
-    <!-- ============================== TESTIMONIALS ============================== -->
-    <section class="testimonials-section" id="testimonials">
-        <div class="section-header">
-            <p class="section-label">Kind Words</p>
-            <h2 class="section-title">What Clients Say</h2>
-        </div>
-        <div class="testimonials-carousel" id="testimonials-carousel">
-            <!-- Populated by JS -->
-        </div>
-        <div class="testimonials-dots" id="testimonials-dots">
-            <!-- Dot indicators populated by JS -->
-        </div>
-    </section>
-
-    <!-- ============================== ABOUT ============================== -->
-    <section class="about-section" id="about">
-        <div class="about-inner">
-            <div class="about-image-col">
-                <div class="about-image-frame">
-                    <div class="about-image-placeholder" id="about-image">
-                        <span class="about-initial" id="about-initial"></span>
-                        <img src="/images/TanvirEmon.webp" alt="Tanvir Ahammad Emon" class="author-photo"
-                            id="author-photo" loading="lazy" decoding="async">
-                    </div>
+                    </a>
+                    <a href="#gallery" class="hero-cta hero-cta-secondary">Explore Gallery</a>
+                </div>
+                <div class="hero-meta-strip" aria-label="Portfolio specialties">
+                    <span>Photography</span>
+                    <span class="meta-sep" aria-hidden="true">·</span>
+                    <span>Cinematography</span>
+                    <span class="meta-sep" aria-hidden="true">·</span>
+                    <span>Based in Bangladesh</span>
                 </div>
             </div>
-            <div class="about-text-col">
-                <p class="section-label">About</p>
-                <h2 class="section-title" id="about-name">The Photographer</h2>
-                <p class="about-bio" id="about-bio">Loading...</p>
-                <div class="about-stats">
-                    <div class="stat">
-                        <span class="stat-number">8+</span>
-                        <span class="stat-label">Years Experience</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-number" id="stat-photos">0</span>
-                        <span class="stat-label">Photos</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-number">5</span>
-                        <span class="stat-label">Categories</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- ============================== AWARDS & CERTIFICATES ============================== -->
-    <section class="awards-section" id="awards">
-        <div class="section-header">
-            <p class="section-label">Honors</p>
-            <h2 class="section-title">Recognition</h2>
-        </div>
-        <div class="awards-grid" id="awards-grid">
-            <!-- Populated by JS -->
-        </div>
-    </section>
-
-    <!-- ============================== CONTACT ============================== -->
-    <section class="contact-section" id="contact">
-        <div class="contact-inner">
-            <p class="section-label">Get in Touch</p>
-            <h2 class="section-title">Let's Create Together</h2>
-            <p class="contact-description">Interested in a shoot or collaboration? I'd love to hear from you.</p>
-            <a href="mailto:hello@lensandlight.com" class="contact-email-link" id="contact-email-link">
-                hello@lensandlight.com
+            <a href="#highlights" class="hero-scroll-indicator" aria-label="Scroll to highlights">
+                <span>Scroll</span>
+                <div class="scroll-line"></div>
             </a>
-            <div class="social-links" id="social-links">
+        </section>
+
+        <!-- ============================== HIGHLIGHTS ============================== -->
+        <section class="highlights-section" id="highlights">
+            <div class="section-header">
+                <p class="section-label">Curated</p>
+                <h2 class="section-title">Highlights</h2>
+                <p class="section-subtitle">Signature frames selected for atmosphere, narrative, and fleeting light.</p>
+            </div>
+            <div class="highlights-grid" id="highlights-grid">
                 <!-- Populated by JS -->
             </div>
-        </div>
-    </section>
+        </section>
+
+        <!-- ============================== GALLERY ============================== -->
+        <section class="gallery-section" id="gallery">
+            <div class="section-header">
+                <p class="section-label">Gallery</p>
+                <h2 class="section-title">Selected Works</h2>
+                <p class="section-subtitle">Filter by discipline and open any frame in full-screen editorial view.</p>
+            </div>
+
+            <div class="gallery-toolbar">
+                <!-- Category Filter Bar — populated by JS -->
+                <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Filter gallery by category"></div>
+                <p class="gallery-count-status" id="gallery-count-status" aria-live="polite"></p>
+            </div>
+
+            <!-- Photo Grid — populated by JS -->
+            <div class="gallery-grid" id="gallery-grid">
+                <div class="gallery-loading" id="gallery-loading">
+                    <div class="loader-ring"></div>
+                    <p>Loading portfolio...</p>
+                </div>
+            </div>
+
+            <!-- Load More / Show Less controls -->
+            <div class="gallery-load-more-wrap" id="gallery-load-more-wrap">
+                <button class="gallery-load-more-btn" id="gallery-load-more-btn" type="button" aria-label="Load more photos">
+                    <span class="lm-inner">
+                        <span class="lm-icon-wrap" aria-hidden="true">
+                            <svg class="lm-icon lm-icon-aperture" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="14.31" y1="8" x2="20.05" y2="17.94"></line>
+                                <line x1="9.69" y1="8" x2="21.17" y2="8"></line>
+                                <line x1="7.38" y1="12" x2="13.12" y2="2.06"></line>
+                                <line x1="9.69" y1="16" x2="3.95" y2="6.06"></line>
+                                <line x1="14.31" y1="16" x2="2.83" y2="16"></line>
+                                <line x1="16.62" y1="12" x2="10.88" y2="21.94"></line>
+                            </svg>
+                        </span>
+                        <span class="lm-text">
+                            <span class="lm-label">Load More</span>
+                            <span class="lm-loading-label">Focusing...</span>
+                        </span>
+                        <span class="lm-badge" id="load-more-count"></span>
+                    </span>
+                </button>
+                <div class="gallery-all-loaded-msg">All photos loaded</div>
+                <button class="gallery-show-less-btn" id="gallery-show-less-btn" type="button" hidden>
+                    Collapse to 6 works
+                </button>
+            </div>
+        </section>
+
+        <!-- ============================== SERVICES ============================== -->
+        <section class="services-section" id="services">
+            <div class="section-header">
+                <p class="section-label">What I Offer</p>
+                <h2 class="section-title">Services</h2>
+                <p class="section-subtitle">Tailored visual coverage for brands, events, portraits, and documentary stories.</p>
+            </div>
+            <div class="services-grid" id="services-grid">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- ============================== BRAND / EVENT / CORPORATE ============================== -->
+        <section class="portfolios-section" id="portfolios">
+            <div class="section-header">
+                <p class="section-label">Projects</p>
+                <h2 class="section-title">Brand / Event / Corporate</h2>
+                <p class="section-subtitle">Commissioned collections and event series — select any folder to inspect the full set.</p>
+            </div>
+            <div class="portfolios-content" id="portfolios-content">
+                <!-- Folder cards populated by JS -->
+            </div>
+        </section>
+
+        <!-- ============================== WORKED WITH / CLIENTS ============================== -->
+        <section class="clients-section" id="clients">
+            <div class="section-header">
+                <p class="section-label">Trusted By</p>
+                <h2 class="section-title">Worked With</h2>
+            </div>
+            <div class="clients-marquee-wrapper">
+                <div class="clients-marquee" id="clients-marquee">
+                    <!-- Populated by JS — duplicated for infinite scroll -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================== TESTIMONIALS ============================== -->
+        <section class="testimonials-section" id="testimonials">
+            <div class="section-header">
+                <p class="section-label">Kind Words</p>
+                <h2 class="section-title">What Clients Say</h2>
+            </div>
+            <div class="testimonials-shell">
+                <button class="testimonial-nav-btn testimonial-prev" id="testimonial-prev" type="button" aria-label="Previous testimonial">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+                <div class="testimonials-carousel" id="testimonials-carousel">
+                    <!-- Populated by JS -->
+                </div>
+                <button class="testimonial-nav-btn testimonial-next" id="testimonial-next" type="button" aria-label="Next testimonial">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+            </div>
+            <div class="testimonials-dots" id="testimonials-dots">
+                <!-- Dot indicators populated by JS -->
+            </div>
+        </section>
+
+        <!-- ============================== ABOUT ============================== -->
+        <section class="about-section" id="about">
+            <div class="about-inner">
+                <div class="about-image-col">
+                    <div class="about-image-frame">
+                        <div class="about-image-placeholder" id="about-image">
+                            <span class="about-initial" id="about-initial"></span>
+                            <img src="/images/TanvirEmon.webp" alt="Tanvir Ahammad Emon" class="author-photo"
+                                id="author-photo" loading="lazy" decoding="async">
+                        </div>
+                    </div>
+                </div>
+                <div class="about-text-col">
+                    <p class="section-label">About</p>
+                    <h2 class="section-title" id="about-name">The Photographer</h2>
+                    <p class="about-bio" id="about-bio">Loading...</p>
+                    <div class="about-stats">
+                        <div class="stat">
+                            <span class="stat-number">8+</span>
+                            <span class="stat-label">Years Experience</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number" id="stat-photos">0</span>
+                            <span class="stat-label">Photos</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number" id="stat-categories">5</span>
+                            <span class="stat-label">Categories</span>
+                        </div>
+                    </div>
+                    <div class="about-cta-wrap">
+                        <a href="#booking" class="about-book-link">Commission a Shoot →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================== AWARDS & CERTIFICATES ============================== -->
+        <section class="awards-section" id="awards">
+            <div class="section-header">
+                <p class="section-label">Honors</p>
+                <h2 class="section-title">Recognition</h2>
+            </div>
+            <div class="awards-grid" id="awards-grid">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- ============================== CLIENT BOOKING SYSTEM ============================== -->
+        <section class="booking-section" id="booking" aria-labelledby="booking-heading">
+            <div class="booking-container">
+                <div class="section-header">
+                    <p class="section-label">Reserve Your Date</p>
+                    <h2 class="section-title" id="booking-heading">Book a Session</h2>
+                    <p class="section-subtitle">
+                        Configure your shoot scope below and send a structured inquiry directly via Email, WhatsApp, or Facebook Messenger.
+                    </p>
+                </div>
+
+                <div class="booking-layout">
+                    <!-- Left Column: Interactive Configurator & Form -->
+                    <div class="booking-form-panel">
+                        <form id="booking-form" novalidate>
+                            <!-- Step 1: Service Selection -->
+                            <div class="booking-step">
+                                <div class="booking-step-head">
+                                    <span class="step-num">01</span>
+                                    <div>
+                                        <h3 class="booking-step-title">Select Service</h3>
+                                        <p class="booking-step-hint">Choose the coverage discipline for your project.</p>
+                                    </div>
+                                </div>
+
+                                <div class="service-select-grid" id="booking-service-cards" role="radiogroup" aria-label="Service type">
+                                    <button type="button" class="booking-service-card active" data-service="Photography" role="radio" aria-checked="true">
+                                        <div class="bsc-top">
+                                            <span class="bsc-icon" aria-hidden="true">
+                                                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                                                    <circle cx="12" cy="13" r="4"></circle>
+                                                </svg>
+                                            </span>
+                                            <span class="bsc-check" aria-hidden="true"></span>
+                                        </div>
+                                        <h4 class="bsc-title">Photography</h4>
+                                        <p class="bsc-desc">Editorial stills, commercial campaigns, portraits, events & documentary photography.</p>
+                                    </button>
+
+                                    <button type="button" class="booking-service-card" data-service="Cinematography" role="radio" aria-checked="false">
+                                        <div class="bsc-top">
+                                            <span class="bsc-icon" aria-hidden="true">
+                                                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                                    <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                                                    <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+                                                </svg>
+                                            </span>
+                                            <span class="bsc-check" aria-hidden="true"></span>
+                                        </div>
+                                        <h4 class="bsc-title">Cinematography</h4>
+                                        <p class="bsc-desc">Cinematic highlight films, automotive reels, brand commercials & visual storytelling.</p>
+                                    </button>
+
+                                    <button type="button" class="booking-service-card bsc-featured" data-service="Photography + Cinematography (Full Coverage)" role="radio" aria-checked="false">
+                                        <span class="bsc-badge">Full Coverage</span>
+                                        <div class="bsc-top">
+                                            <span class="bsc-icon" aria-hidden="true">
+                                                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                                    <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+                                                    <line x1="7" y1="2" x2="7" y2="22"></line>
+                                                    <line x1="17" y1="2" x2="17" y2="22"></line>
+                                                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                                                    <line x1="2" y1="7" x2="7" y2="7"></line>
+                                                    <line x1="2" y1="17" x2="7" y2="17"></line>
+                                                    <line x1="17" y1="17" x2="22" y2="17"></line>
+                                                    <line x1="17" y1="7" x2="22" y2="7"></line>
+                                                </svg>
+                                            </span>
+                                            <span class="bsc-check" aria-hidden="true"></span>
+                                        </div>
+                                        <h4 class="bsc-title">Photography + Cinematography</h4>
+                                        <p class="bsc-desc">Unified dual-discipline stills & motion production with cohesive visual direction.</p>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Step 2: Shoot Category / Project Type -->
+                            <div class="booking-step">
+                                <div class="booking-step-head">
+                                    <span class="step-num">02</span>
+                                    <div>
+                                        <h3 class="booking-step-title">Shoot Category / Project Type</h3>
+                                        <p class="booking-step-hint">Options adapt to your selected service.</p>
+                                    </div>
+                                </div>
+
+                                <div class="category-pills-grid" id="booking-category-pills" role="radiogroup" aria-label="Shoot category">
+                                    <!-- Populated dynamically by JS -->
+                                </div>
+
+                                <div class="custom-category-wrap" id="custom-category-wrap" hidden>
+                                    <label for="booking-custom-category" class="field-label">Describe Your Custom Project Type</label>
+                                    <input type="text" id="booking-custom-category" class="field-input" placeholder="e.g., Architectural showcase, Music video, Travel series">
+                                </div>
+                            </div>
+
+                            <!-- Step 3: Booking Details -->
+                            <div class="booking-step">
+                                <div class="booking-step-head">
+                                    <span class="step-num">03</span>
+                                    <div>
+                                        <h3 class="booking-step-title">Session &amp; Contact Details</h3>
+                                        <p class="booking-step-hint">Fields marked with <span class="req-mark">*</span> are required.</p>
+                                    </div>
+                                </div>
+
+                                <div class="booking-fields-grid">
+                                    <div class="field-group">
+                                        <label for="booking-name" class="field-label">Full Name <span class="req-mark">*</span></label>
+                                        <input type="text" id="booking-name" name="name" class="field-input" placeholder="Your full name" autocomplete="name" required>
+                                        <p class="field-error" id="error-booking-name" role="alert"></p>
+                                    </div>
+
+                                    <div class="field-group">
+                                        <label for="booking-email" class="field-label">Email Address <span class="req-mark">*</span></label>
+                                        <input type="email" id="booking-email" name="email" class="field-input" placeholder="you@example.com" autocomplete="email" required>
+                                        <p class="field-error" id="error-booking-email" role="alert"></p>
+                                    </div>
+
+                                    <div class="field-group">
+                                        <label for="booking-phone" class="field-label">Phone / WhatsApp Number <span class="req-mark">*</span></label>
+                                        <input type="tel" id="booking-phone" name="phone" class="field-input" placeholder="+880 1XXX-XXXXXX" autocomplete="tel" required>
+                                        <p class="field-error" id="error-booking-phone" role="alert"></p>
+                                    </div>
+
+                                    <div class="field-group">
+                                        <div class="field-label-row">
+                                            <label for="booking-date" class="field-label">Preferred Shoot Date <span class="req-mark" id="date-req-mark">*</span></label>
+                                            <label class="checkbox-inline">
+                                                <input type="checkbox" id="booking-date-flexible">
+                                                <span>Flexible</span>
+                                            </label>
+                                        </div>
+                                        <input type="date" id="booking-date" name="date" class="field-input" required>
+                                        <p class="field-error" id="error-booking-date" role="alert"></p>
+                                    </div>
+
+                                    <div class="field-group field-span-2">
+                                        <label for="booking-location" class="field-label">Shoot Location / Venue <span class="req-mark">*</span></label>
+                                        <input type="text" id="booking-location" name="location" class="field-input" placeholder="City, venue, or studio preference (e.g., Dhaka, Bangladesh)" required>
+                                        <p class="field-error" id="error-booking-location" role="alert"></p>
+                                    </div>
+
+                                    <div class="field-group">
+                                        <label for="booking-duration" class="field-label">Estimated Duration</label>
+                                        <select id="booking-duration" name="duration" class="field-input field-select">
+                                            <option value="2-Hour Focused Session">2-Hour Focused Session</option>
+                                            <option value="Half Day (Up to 4 Hours)" selected>Half Day (Up to 4 Hours)</option>
+                                            <option value="Full Day (Up to 8 Hours)">Full Day (Up to 8 Hours)</option>
+                                            <option value="Multi-Day Assignment">Multi-Day Assignment</option>
+                                            <option value="Flexible / To Be Discussed">Flexible / To Be Discussed</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="field-group">
+                                        <label for="booking-tier" class="field-label">Package Tier / Budget Range</label>
+                                        <select id="booking-tier" name="tier" class="field-input field-select">
+                                            <option value="Essential — Core Coverage">Essential — Core Coverage</option>
+                                            <option value="Standard — Extended Coverage & Edits" selected>Standard — Extended Coverage &amp; Edits</option>
+                                            <option value="Premium — Full Production & Priority Delivery">Premium — Full Production &amp; Priority Delivery</option>
+                                            <option value="Commercial / Brand Retainer">Commercial / Brand Retainer</option>
+                                            <option value="Custom Budget — Let's Discuss">Custom Budget — Let's Discuss</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="field-group field-span-2">
+                                        <label for="booking-budget-note" class="field-label">Target Budget <span class="field-optional">(Optional)</span></label>
+                                        <input type="text" id="booking-budget-note" name="budget_note" class="field-input" placeholder="Share an approximate budget if you have one in mind (BDT or USD)">
+                                    </div>
+
+                                    <div class="field-group field-span-2">
+                                        <div class="field-label-row">
+                                            <label for="booking-notes" class="field-label">Project Brief / Special Notes</label>
+                                            <span class="char-counter" id="booking-notes-count">0 / 800</span>
+                                        </div>
+                                        <textarea id="booking-notes" name="notes" class="field-input field-textarea" rows="4" maxlength="800" placeholder="Describe your creative direction, key moments to capture, deliverable format, or timing details..."></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="booking-submit-row">
+                                <button type="submit" class="booking-submit-btn" id="booking-submit-btn">
+                                    <span>Review &amp; Send Booking Request</span>
+                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        <polyline points="12 5 19 12 12 19"></polyline>
+                                    </svg>
+                                </button>
+                                <p class="booking-submit-note">No account or payment needed — your details generate a ready-to-send inquiry.</p>
+                            </div>
+                        </form>
+
+                        <!-- Confirmation State (shown upon valid submission) -->
+                        <div class="booking-confirmation" id="booking-confirmation" hidden aria-live="polite">
+                            <div class="confirmation-header">
+                                <div class="confirmation-badge" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="confirmation-ref">Inquiry Ref: <strong id="confirm-ref-id">TAE-2026</strong></p>
+                                    <h3 class="confirmation-title">Your Booking Inquiry is Ready</h3>
+                                    <p class="confirmation-subtitle">Choose your preferred channel below to send your brief directly to Tanvir.</p>
+                                </div>
+                            </div>
+
+                            <div class="confirmation-preview-box">
+                                <pre class="confirmation-summary-text" id="confirm-summary-text"></pre>
+                            </div>
+
+                            <div class="confirmation-actions">
+                                <a href="mailto:tanviremon121@gmail.com" class="dispatch-btn dispatch-email" id="booking-mailto-btn">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                        <polyline points="22,6 12,13 2,6"></polyline>
+                                    </svg>
+                                    <span>Send via Email</span>
+                                </a>
+
+                                <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="dispatch-btn dispatch-whatsapp" id="booking-whatsapp-btn">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                                        <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375.203 0 .406 0 .578.016.188.016.438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.313.516-.156.172-.328.391-.469.516-.156.156-.313.328-.141.641.172.313.781 1.297 1.688 2.094 1.156 1.031 2.125 1.359 2.438 1.516.313.156.484.125.672-.078.188-.203.781-.906.984-1.219.203-.313.406-.266.688-.156.281.109 1.797.844 2.109 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z"/>
+                                    </svg>
+                                    <span>Send via WhatsApp</span>
+                                </a>
+
+                                <a href="https://m.me/tanviraemonofficial" target="_blank" rel="noopener noreferrer" class="dispatch-btn dispatch-messenger" id="booking-messenger-btn">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                                        <path d="M12 2C6.477 2 2 6.145 2 11.259c0 2.915 1.454 5.515 3.727 7.213V22l3.405-1.869c.909.251 1.872.387 2.868.387 5.523 0 10-4.145 10-9.259C22 6.145 17.523 2 12 2zm1.06 12.471l-2.548-2.717-4.97 2.717 5.467-5.803 2.61 2.717 4.908-2.717-5.467 5.803z"/>
+                                    </svg>
+                                    <span>Facebook Messenger (@tanviraemonofficial)</span>
+                                </a>
+
+                                <button type="button" class="dispatch-btn dispatch-copy" id="booking-copy-btn">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                    </svg>
+                                    <span id="booking-copy-label">Copy Booking Summary</span>
+                                </button>
+                            </div>
+
+                            <p class="dispatch-status-msg" id="dispatch-status-msg" aria-live="polite"></p>
+
+                            <div class="confirmation-footer-actions">
+                                <button type="button" class="btn-text-link" id="booking-edit-btn">← Edit Inquiry Details</button>
+                                <button type="button" class="btn-text-link" id="booking-reset-btn">Start New Inquiry</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Live Summary Card -->
+                    <aside class="booking-summary-panel" aria-label="Live booking summary">
+                        <div class="booking-summary-card">
+                            <div class="summary-card-header">
+                                <span class="summary-eyebrow">Live Brief</span>
+                                <span class="summary-status-pill" id="summary-status-pill">Drafting</span>
+                            </div>
+                            <h3 class="summary-card-title">Session Summary</h3>
+
+                            <dl class="summary-list">
+                                <div class="summary-row">
+                                    <dt>Service</dt>
+                                    <dd id="sum-service">Photography</dd>
+                                </div>
+                                <div class="summary-row">
+                                    <dt>Category</dt>
+                                    <dd id="sum-category">Commercial / Brand</dd>
+                                </div>
+                                <div class="summary-row">
+                                    <dt>Preferred Date</dt>
+                                    <dd id="sum-date" class="summary-placeholder">Select a date</dd>
+                                </div>
+                                <div class="summary-row">
+                                    <dt>Location</dt>
+                                    <dd id="sum-location" class="summary-placeholder">Not specified yet</dd>
+                                </div>
+                                <div class="summary-row">
+                                    <dt>Duration</dt>
+                                    <dd id="sum-duration">Half Day (Up to 4 Hours)</dd>
+                                </div>
+                                <div class="summary-row">
+                                    <dt>Package / Tier</dt>
+                                    <dd id="sum-tier">Standard — Extended Coverage &amp; Edits</dd>
+                                </div>
+                                <div class="summary-row" id="sum-budget-row" hidden>
+                                    <dt>Target Budget</dt>
+                                    <dd id="sum-budget"></dd>
+                                </div>
+                                <div class="summary-row">
+                                    <dt>Client</dt>
+                                    <dd id="sum-client" class="summary-placeholder">Enter your name</dd>
+                                </div>
+                            </dl>
+
+                            <div class="summary-quick-actions">
+                                <p class="summary-quick-label">Direct Channels</p>
+                                <div class="summary-channel-links">
+                                    <a href="mailto:tanviremon121@gmail.com" class="quick-channel-chip" id="summary-quick-email" title="Email pre-filled draft">Email</a>
+                                    <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="quick-channel-chip" id="summary-quick-whatsapp" title="Open WhatsApp with current draft">WhatsApp</a>
+                                    <a href="https://m.me/tanviraemonofficial" target="_blank" rel="noopener noreferrer" class="quick-channel-chip" id="summary-quick-messenger" title="Message @tanviraemonofficial on Facebook Messenger">Messenger</a>
+                                    <button type="button" class="quick-channel-chip" id="summary-quick-copy">Copy</button>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================== CONTACT ============================== -->
+        <section class="contact-section" id="contact">
+            <div class="contact-inner">
+                <p class="section-label">Get in Touch</p>
+                <h2 class="section-title">Let's Create Together</h2>
+                <p class="contact-description">Interested in a shoot or collaboration? I'd love to hear from you.</p>
+                <a href="mailto:tanviremon121@gmail.com" class="contact-email-link" id="contact-email-link">
+                    tanviremon121@gmail.com
+                </a>
+                <div class="contact-cta-row">
+                    <a href="#booking" class="contact-book-pill">Open Booking Form ↑</a>
+                    <a href="https://m.me/tanviraemonofficial" target="_blank" rel="noopener noreferrer" class="contact-messenger-pill">Message @tanviraemonofficial</a>
+                </div>
+                <div class="social-links" id="social-links">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
 
     <!-- ============================== FOOTER ============================== -->
     <footer class="site-footer">
         <div class="footer-inner">
             <p class="footer-copy">&copy; <span id="footer-year">2026</span> <span id="footer-author">Tanvir Ahammad
                     Emon</span>. All rights reserved.</p>
-
         </div>
     </footer>
 
     <!-- ============================== ADMIN BUTTON ============================== -->
     <a href="/admin.html" class="floating-admin-btn" aria-label="Admin Dashboard" title="Admin Dashboard">
-        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
     </a>
 
     <!-- ============================== LIGHTBOX ============================== -->
-    <div class="lightbox-overlay" id="lightbox-overlay" role="dialog" aria-modal="true" aria-label="Image viewer">
-        <button class="lightbox-close" id="lightbox-close" aria-label="Close image viewer">&times;</button>
-        <button class="lightbox-prev" id="lightbox-prev" aria-label="Previous image">&#10094;</button>
-        <button class="lightbox-next" id="lightbox-next" aria-label="Next image">&#10095;</button>
+    <div class="lightbox-overlay" id="lightbox-overlay" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" aria-hidden="true">
+        <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close image viewer">&times;</button>
+        <button class="lightbox-prev" id="lightbox-prev" type="button" aria-label="Previous image">&#10094;</button>
+        <button class="lightbox-next" id="lightbox-next" type="button" aria-label="Next image">&#10095;</button>
         <div class="lightbox-content">
-            <img src="" alt="" class="lightbox-image" id="lightbox-image">
+            <div class="lightbox-media-wrap">
+                <img src="" alt="" class="lightbox-image" id="lightbox-image">
+            </div>
             <div class="lightbox-caption">
+                <div class="lightbox-meta-row">
+                    <span class="lightbox-category" id="lightbox-category"></span>
+                    <span class="lightbox-counter" id="lightbox-counter"></span>
+                </div>
                 <h3 class="lightbox-title" id="lightbox-title"></h3>
                 <p class="lightbox-desc" id="lightbox-desc"></p>
             </div>
