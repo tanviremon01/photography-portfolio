@@ -71,6 +71,7 @@
         aboutBio: $('#about-bio'),
         aboutInitial: $('#about-initial'),
         authorPhoto: $('#author-photo'),
+        heroPortrait: $('#hero-portrait'),
         statPhotos: $('#stat-photos'),
         statCategories: $('#stat-categories'),
         contactEmail: $('#contact-email-link'),
@@ -247,6 +248,12 @@
             if (DOM.aboutInitial) {
                 DOM.aboutInitial.style.display = 'none';
             }
+        }
+        if (site.author_photo && DOM.heroPortrait) {
+            DOM.heroPortrait.src = site.author_photo;
+        }
+        if (site.author && DOM.heroPortrait) {
+            DOM.heroPortrait.alt = site.author;
         }
 
         if (DOM.statPhotos && Array.isArray(portfolioData.photos)) {
