@@ -1632,9 +1632,11 @@ ul {
 
 .clients-marquee {
     display: flex;
+    align-items: center;
     gap: 0;
     width: max-content;
-    animation: marqueeScroll 32s linear infinite;
+    animation: marqueeScroll 38s linear infinite;
+    will-change: transform;
 }
 
 .clients-marquee:hover {
@@ -1644,18 +1646,67 @@ ul {
 .client-item {
     display: flex;
     align-items: center;
-    gap: var(--space-lg);
-    padding: 0.5rem var(--space-lg);
+    gap: 1.35rem;
+    padding: 0.5rem 0.7rem;
     white-space: nowrap;
     flex-shrink: 0;
 }
 
+.client-logo-card {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 64px;
+    min-width: 132px;
+    padding: 10px 18px;
+    border-radius: var(--radius-md);
+    background: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    opacity: 0.65;
+    filter: grayscale(100%) contrast(1.04);
+    transition: opacity var(--transition-smooth), filter var(--transition-smooth),
+        transform var(--transition-fast), border-color var(--transition-fast),
+        box-shadow var(--transition-fast);
+}
+
+.client-logo-card:hover {
+    opacity: 1;
+    filter: grayscale(0%) contrast(1);
+    border-color: var(--color-accent);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(201, 168, 76, 0.16);
+}
+
+.client-logo-card.is-fallback {
+    background: var(--color-bg-card);
+    border-color: var(--color-border);
+    opacity: 1;
+    filter: none;
+    min-width: auto;
+    height: auto;
+    padding: 0.6rem 1.15rem;
+}
+
+.client-logo-img {
+    max-height: 40px;
+    max-width: 136px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    border-radius: 4px;
+}
+
+.client-logo-img.is-inverted {
+    filter: invert(1);
+}
+
 .client-name {
     font-family: var(--font-heading);
-    font-size: clamp(1.05rem, 2vw, 1.35rem);
+    font-size: clamp(1rem, 1.8vw, 1.25rem);
     font-weight: var(--fw-medium);
     color: var(--color-text-secondary);
-    opacity: 0.78;
+    opacity: 0.85;
     letter-spacing: 0.02em;
     transition: color var(--transition-fast), opacity var(--transition-fast);
     cursor: default;
@@ -3413,6 +3464,24 @@ ul {
 
     .about-stats {
         gap: var(--space-lg);
+    }
+
+    .client-item {
+        gap: 0.9rem;
+        padding: 0.4rem 0.45rem;
+    }
+
+    .client-logo-card {
+        height: 54px;
+        min-width: 108px;
+        padding: 8px 14px;
+        opacity: 0.92;
+        filter: grayscale(0%);
+    }
+
+    .client-logo-img {
+        max-height: 36px;
+        max-width: 112px;
     }
 
     .floating-admin-btn {

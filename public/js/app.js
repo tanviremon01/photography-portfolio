@@ -582,22 +582,58 @@
 
         DOM.clientsMarquee.innerHTML = '';
 
-        function buildClientItems() {
+        function buildClientItems(isDuplicate = false) {
             const fragment = document.createDocumentFragment();
             portfolioData.clients.forEach((client) => {
                 const item = document.createElement('div');
                 item.className = 'client-item';
-                item.innerHTML = `
-                    <span class="client-name">${escapeHtml(client.name)}</span>
-                    <span class="client-dot" aria-hidden="true"></span>
-                `;
+                if (isDuplicate) item.setAttribute('aria-hidden', 'true');
+
+                if (client.logo) {
+                    const card = document.createElement('div');
+                    card.className = 'client-logo-card';
+                    card.title = client.name || '';
+
+                    const img = document.createElement('img');
+                    img.src = client.logo;
+                    img.alt = isDuplicate ? '' : (client.name || 'Client logo');
+                    img.className = 'client-logo-img' + (client.logo_invert ? ' is-inverted' : '');
+                    img.decoding = 'async';
+                    img.draggable = false;
+
+                    const fallback = document.createElement('span');
+                    fallback.className = 'client-name';
+                    fallback.textContent = client.name || '';
+                    fallback.hidden = true;
+
+                    img.addEventListener('error', () => {
+                        img.hidden = true;
+                        card.classList.add('is-fallback');
+                        fallback.hidden = false;
+                    });
+
+                    card.appendChild(img);
+                    card.appendChild(fallback);
+                    item.appendChild(card);
+                } else {
+                    const nameSpan = document.createElement('span');
+                    nameSpan.className = 'client-name';
+                    nameSpan.textContent = client.name || '';
+                    item.appendChild(nameSpan);
+                }
+
+                const dot = document.createElement('span');
+                dot.className = 'client-dot';
+                dot.setAttribute('aria-hidden', 'true');
+                item.appendChild(dot);
+
                 fragment.appendChild(item);
             });
             return fragment;
         }
 
-        DOM.clientsMarquee.appendChild(buildClientItems());
-        DOM.clientsMarquee.appendChild(buildClientItems());
+        DOM.clientsMarquee.appendChild(buildClientItems(false));
+        DOM.clientsMarquee.appendChild(buildClientItems(true));
     }
 
     /* -------------------------------------------------------------------

@@ -385,51 +385,69 @@
     "clients": [
         {
             "name": "Daffodil International University Photographic Society (DIUPS)",
-            "type": "organization"
+            "type": "organization",
+            "logo": "/images/clients/diups.png"
         },
         {
             "name": "Daffodil International University",
-            "type": "institution"
+            "type": "institution",
+            "logo": "/images/clients/DIU.png"
         },
         {
             "name": "Pacific Press Agency",
-            "type": "organization"
+            "type": "organization",
+            "logo": "/images/clients/pacificpress.webp"
         },
         {
             "name": "ActionAid Bangladesh",
-            "type": "organization"
+            "type": "organization",
+            "logo": "/images/clients/actionaid.png"
         },
         {
             "name": "MG Bangladesh",
-            "type": "brand"
+            "type": "brand",
+            "logo": "/images/clients/mg.png",
+            "logo_invert": true
         },
         {
             "name": "Poshak By tannas",
-            "type": "brand"
+            "type": "brand",
+            "logo": "/images/clients/poshakbytannas.jpg"
         },
         {
             "name": "VIVO Bangladesh",
-            "type": "brand"
+            "type": "brand",
+            "logo": "/images/clients/vivo.png"
         },
         {
             "name": "Realme Bangladesh",
-            "type": "brand"
+            "type": "brand",
+            "logo": "/images/clients/realme.png"
         },
         {
             "name": "SRF Sports DIU",
-            "type": "brand"
+            "type": "brand",
+            "logo": "/images/clients/srf.jpg"
         },
         {
             "name": "Hijabela",
-            "type": "brand"
+            "type": "brand",
+            "logo": "/images/clients/hijabela.png"
         },
         {
             "name": "Daffodil Group",
-            "type": "organization"
+            "type": "organization",
+            "logo": "/images/clients/diugroup.webp"
         },
         {
             "name": "MernNet",
-            "type": "organization"
+            "type": "organization",
+            "logo": "/images/clients/Mernet-1.png"
+        },
+        {
+            "name": "Hotel Sarena",
+            "type": "brand",
+            "logo": "/images/clients/hotelsarena.png"
         }
     ],
     "testimonials": [
